@@ -257,18 +257,24 @@ class portfolio_data {
     }
 
     /**
-     * Get `port_` prefixed custom fields as portfolio headers.
+     * Get `port_` prefixed custom fields as portfolio headers, less those hidden by setting.
      *
      * @return field[] A list of custom field instances.
      */
     protected static function get_header_custom_fields(): array {
         global $DB;
 
-        return field::get_records_select(
+        $headerfields = field::get_records_select(
             $DB->sql_like('shortname', ':shortname'),
             [ 'shortname' => 'port\_%' ],
             'sortorder'
         );
+
+        $hiddenids = array_filter(explode(',', get_config('certificate', 'porthiddenfields')), 'strlen');
+
+        return array_filter($headerfields, static function(field $headerfield) use ($hiddenids): bool {
+            return !in_array((string) $headerfield->get('id'), $hiddenids, true);
+        });
     }
 
     /**
