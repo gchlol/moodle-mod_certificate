@@ -270,11 +270,10 @@ class portfolio_data {
             'sortorder'
         );
 
-        $hiddenids = array_filter(explode(',', get_config('certificate', 'porthiddenfields')), 'strlen');
+        // Header fields are keyed by field id.
+        $hiddenids = array_flip(explode(',', get_config('certificate', 'porthiddenfields')));
 
-        return array_filter($headerfields, static function(field $headerfield) use ($hiddenids): bool {
-            return !in_array((string) $headerfield->get('id'), $hiddenids, true);
-        });
+        return array_diff_key($headerfields, $hiddenids);
     }
 
     /**
