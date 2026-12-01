@@ -257,7 +257,7 @@ class portfolio_data {
     }
 
     /**
-     * Get `port_` prefixed custom fields as portfolio headers, less those hidden by setting.
+     * Get `port_` prefixed custom fields as portfolio headers.
      *
      * @return field[] A list of custom field instances.
      */
