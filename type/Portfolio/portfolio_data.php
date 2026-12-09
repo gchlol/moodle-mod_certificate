@@ -41,9 +41,6 @@ class portfolio_data {
     /** @var string History show custom field short name */
     protected const FIELD_SHOW_HISTORY = 'showport_history';
 
-    /** @var string Description line that hides the section */
-    protected const HIDDEN_WORD = 'hidden';
-
     /** @var string Word to indicate a required section in the custom field description */
     protected const REQUIRED_WORD = 'required';
 
@@ -260,7 +257,7 @@ class portfolio_data {
     }
 
     /**
-     * Get the list of custom fields identified by the `port_` prefix as portfolio headers, excluding types marked hidden.
+     * Get `port_` prefixed custom fields as portfolio headers.
      *
      * @return field[] A list of custom field instances.
      */
@@ -273,12 +270,10 @@ class portfolio_data {
             'sortorder'
         );
 
-        // Skip types marked hidden in description.
-        return array_filter($headerfields, static function(field $headerfield): bool {
-            $descriptionlines = array_map('trim', explode("\n", html_to_text($headerfield->get('description') ?? '', 0, false)));
+        // Header fields are keyed by field id.
+        $hiddenids = array_flip(explode(',', get_config('certificate', 'porthiddenfields')));
 
-            return !in_array(static::HIDDEN_WORD, $descriptionlines, true);
-        });
+        return array_diff_key($headerfields, $hiddenids);
     }
 
     /**
