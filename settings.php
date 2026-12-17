@@ -43,4 +43,25 @@ if ($ADMIN->fulltree) {
         '',
         PARAM_TEXT
     ));
+
+    // Callable defers field lookup until section renders.
+    $settings->add(new admin_setting_configmulticheckbox(
+        'certificate/porthiddenfields',
+        get_string('setting:porthiddenfields', 'mod_certificate'),
+        get_string('setting:porthiddenfields_desc', 'mod_certificate'),
+        [],
+        static function(): array {
+            global $DB;
+
+            $fieldnames = $DB->get_records_select_menu(
+                \core_customfield\field::TABLE,
+                $DB->sql_like('shortname', ':shortname'),
+                [ 'shortname' => 'port\_%' ],
+                'sortorder',
+                'id, name'
+            );
+
+            return array_map('format_string', $fieldnames);
+        }
+    ));
 }

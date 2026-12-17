@@ -216,6 +216,8 @@ $string['watermark'] = 'Watermark';
 // Settings
 $string['setting:reponame'] = 'Certificate Type Repository Name';
 $string['setting:reponame_desc'] = 'Name of the repository to load certificate types from instead of the internal types directory.';
+$string['setting:porthiddenfields'] = 'Hide portfolio sections';
+$string['setting:porthiddenfields_desc'] = 'Portfolio course custom fields ticked here are left out of the Portfolio certificate.';
 
 $string['privacy:metadata:mod_certificate'] = 'Info about issued certificates';
 $string['privacy:metadata:mod_certificate:userid'] = 'User info';
